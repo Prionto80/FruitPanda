@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane stylesheets="@product.css" styleClass="border-pane" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.HistoryController">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="80.0" spacing="15">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+            
+            <Button onAction="#goBack" styleClass="glass-btn" text="← Back" />
+            
+            <Label styleClass="logo" text="Order History" />
+        </HBox>
+    </top>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <VBox styleClass="product-card" spacing="15" alignment="TOP_CENTER">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="My Orders" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #1e293b;">
+                    <font>
+                        <Font name="Segoe UI" size="18.0" />
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="🔄 Refresh" onAction="#refreshHistory" styleClass="glass-btn" />
+            </HBox>
+
+            <!-- Status Message Label -->
+            <Label fx:id="statusMessageLabel" text="Select an order to see its status" 
+                   style="-fx-font-size: 14px; -fx-text-fill: #64748b; -fx-padding: 10;">
+            </Label>
+
+            <TableView fx:id="historyTable" VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 10;">
+                <columns>
+                    <TableColumn fx:id="orderIdCol" text="Order ID" prefWidth="100">
+                        <style>
+                            -fx-alignment: CENTER;
+                            -fx-font-weight: bold;
+                        </style>
+                    </TableColumn>
+                    <TableColumn fx:id="itemsCol" text="Items" prefWidth="350" />
+                    <TableColumn fx:id="totalCol" text="Total" prefWidth="120">
+                        <style>
+                            -fx-alignment: CENTER-RIGHT;
+                        </style>
+                    </TableColumn>
+                    <TableColumn fx:id="statusCol" text="Status" prefWidth="120">
+                        <style>
+                            -fx-alignment: CENTER;
+                        </style>
+                    </TableColumn>
+                    <TableColumn fx:id="dateCol" text="Date" prefWidth="250" />
+                </columns>
+                <style>
+                    -fx-border-color: #e5e7eb;
+                    -fx-border-width: 1;
+                    -fx-border-radius: 10;
+                </style>
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>
+

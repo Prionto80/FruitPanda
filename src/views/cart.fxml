@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane stylesheets="@product.css" styleClass="border-pane" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.CartController">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="80.0" spacing="15">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+            
+            <Button fx:id="backButton" onAction="#goBack" styleClass="glass-btn" text="← Back" />
+            
+            <Label styleClass="logo" text="Shopping Cart" />
+        </HBox>
+    </top>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <VBox styleClass="product-card" spacing="20" alignment="TOP_CENTER">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+
+            <ListView fx:id="cartList" prefHeight="400" style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #e5e7eb; -fx-border-width: 1; -fx-border-radius: 10;" />
+
+            <VBox spacing="10" alignment="CENTER">
+                <Label fx:id="totalLabel" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #16a34a;">
+                    <font>
+                        <Font name="Segoe UI" size="20.0" />
+                    </font>
+                </Label>
+
+                <HBox spacing="10" alignment="CENTER">
+                    <Button text="🗑️ Clear Cart" onAction="#clearCart" styleClass="glass-btn" />
+                    <Button fx:id="checkoutButton" text="✓ Checkout" onAction="#checkout" styleClass="primary-btn" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+
+</BorderPane>

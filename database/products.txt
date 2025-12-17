@@ -1,0 +1,4 @@
+2,Banana,800.0,50,images/banana.png
+3,Guava,1500.0,28,images/guava.png
+4,lemon,80.0,28,images/lemon.png
+5,watermelon,300.0,50,images/watermelon.png

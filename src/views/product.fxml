@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.ProductController">
+
+    <Label text="Product Catalog" style="-fx-font-size: 20;" />
+
+    <TableView fx:id="productTable">
+        <columns>
+            <TableColumn text="ID" fx:id="idCol"/>
+            <TableColumn text="Name" fx:id="nameCol"/>
+            <TableColumn text="Price" fx:id="priceCol"/>
+            <TableColumn text="Stock" fx:id="stockCol"/>
+        </columns>
+    </TableView>
+
+    <Button text="Add to Cart" onAction="#addToCart"/>
+    <Button text="View Cart" onAction="#goToCart"/>
+
+</VBox>

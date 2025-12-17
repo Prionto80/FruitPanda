@@ -1,0 +1,15 @@
+.glass-btn {
+    -fx-background-color: rgba(255,255,255,0.7);
+    -fx-text-fill: dodgerblue;
+    -fx-padding: 10 20;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: rgba(0,0,0,0.08);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 12, 0, 0, 4);
+    -fx-cursor: hand;
+    -fx-min-width: 150px;
+}
+
+.glass-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.9);
+}

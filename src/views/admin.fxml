@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane stylesheets="@product.css" styleClass="border-pane" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.AdminController">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="80.0" spacing="15">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+            
+            <Label styleClass="logo" text="Admin Panel" />
+        </HBox>
+    </top>
+
+    <!-- MAIN CONTENT - TABS -->
+    <center>
+        <TabPane style="-fx-background-color: transparent;" tabClosingPolicy="UNAVAILABLE">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+
+            <!-- PRODUCTS TAB -->
+            <Tab text="Products">
+                <HBox spacing="20" style="-fx-background-color: transparent;">
+                    <padding>
+                        <Insets bottom="20" left="20" right="20" top="20" />
+                    </padding>
+
+                    <!-- FORM CARD - LEFT SIDE -->
+                    <VBox styleClass="product-card" spacing="15" HBox.hgrow="NEVER" prefWidth="400">
+                        <Label text="Product Management" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #1e293b;">
+                            <font>
+                                <Font name="Segoe UI" size="18.0" />
+                            </font>
+                        </Label>
+
+                        <GridPane hgap="15" vgap="15">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="80" prefWidth="100" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="200" />
+                            </columnConstraints>
+
+                            <Label text="Name:" style="-fx-font-weight: bold; -fx-text-fill: #475569;">
+                                <font>
+                                    <Font name="Segoe UI" size="13.0" />
+                                </font>
+                            </Label>
+                            <TextField fx:id="nameField" promptText="Enter product name" styleClass="search-field" GridPane.columnIndex="1" />
+
+                            <Label text="Price:" style="-fx-font-weight: bold; -fx-text-fill: #475569;" GridPane.rowIndex="1">
+                                <font>
+                                    <Font name="Segoe UI" size="13.0" />
+                                </font>
+                            </Label>
+                            <TextField fx:id="priceField" promptText="Enter price" styleClass="search-field" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                            <Label text="Stock:" style="-fx-font-weight: bold; -fx-text-fill: #475569;" GridPane.rowIndex="2">
+                                <font>
+                                    <Font name="Segoe UI" size="13.0" />
+                                </font>
+                            </Label>
+                            <TextField fx:id="stockField" promptText="Enter stock quantity" styleClass="search-field" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+                            <Label text="Image Path:" style="-fx-font-weight: bold; -fx-text-fill: #475569;" GridPane.rowIndex="3">
+                                <font>
+                                    <Font name="Segoe UI" size="13.0" />
+                                </font>
+                            </Label>
+                            <TextField fx:id="imageField" promptText="e.g., images/product.png" styleClass="search-field" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+                        </GridPane>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Button text="➕ Add Product" onAction="#addProduct" styleClass="glass-btn" />
+                            <Button text="✏️ Update Product" onAction="#updateProduct" styleClass="glass-btn" />
+                        </HBox>
+                    </VBox>
+
+                    <!-- TABLE CARD - RIGHT SIDE -->
+                    <VBox styleClass="product-card" spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Product List" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #1e293b;">
+                            <font>
+                                <Font name="Segoe UI" size="18.0" />
+                            </font>
+                        </Label>
+
+                        <TableView fx:id="table" VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 10;">
+                            <columns>
+                                <TableColumn fx:id="nameCol" text="Name" prefWidth="200">
+                                    <style>
+                                        -fx-font-weight: bold;
+                                    </style>
+                                </TableColumn>
+                                <TableColumn fx:id="priceCol" text="Price" prefWidth="120">
+                                    <style>
+                                        -fx-alignment: CENTER-RIGHT;
+                                    </style>
+                                </TableColumn>
+                                <TableColumn fx:id="stockCol" text="Stock" prefWidth="100">
+                                    <style>
+                                        -fx-alignment: CENTER;
+                                    </style>
+                                </TableColumn>
+                                <TableColumn fx:id="imageCol" text="Image Path" prefWidth="300" />
+                                <TableColumn fx:id="actionCol" text="Action" prefWidth="120">
+                                    <style>
+                                        -fx-alignment: CENTER;
+                                    </style>
+                                </TableColumn>
+                            </columns>
+                            <style>
+                                -fx-border-color: #e5e7eb;
+                                -fx-border-width: 1;
+                                -fx-border-radius: 10;
+                            </style>
+                        </TableView>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <!-- ORDERS TAB -->
+            <Tab text="Orders">
+                <VBox styleClass="product-card" spacing="15" alignment="TOP_CENTER">
+                    <padding>
+                        <Insets bottom="20" left="20" right="20" top="20" />
+                    </padding>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Order Management" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #1e293b;">
+                            <font>
+                                <Font name="Segoe UI" size="18.0" />
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button text="🔄 Refresh" onAction="#refreshOrdersTable" styleClass="glass-btn" />
+                    </HBox>
+
+                    <TableView fx:id="orderTable" VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 10;">
+                        <columns>
+                            <TableColumn fx:id="orderIdCol" text="Order ID" prefWidth="80">
+                                <style>
+                                    -fx-alignment: CENTER;
+                                    -fx-font-weight: bold;
+                                </style>
+                            </TableColumn>
+                            <TableColumn fx:id="customerCol" text="Customer" prefWidth="150" />
+                            <TableColumn fx:id="itemsCol" text="Items" prefWidth="300" />
+                            <TableColumn fx:id="totalCol" text="Total" prefWidth="120">
+                                <style>
+                                    -fx-alignment: CENTER-RIGHT;
+                                </style>
+                            </TableColumn>
+                            <TableColumn fx:id="statusCol" text="Status" prefWidth="120">
+                                <style>
+                                    -fx-alignment: CENTER;
+                                </style>
+                            </TableColumn>
+                            <TableColumn fx:id="dateCol" text="Date" prefWidth="200" />
+                            <TableColumn fx:id="orderActionCol" text="Actions" prefWidth="180">
+                                <style>
+                                    -fx-alignment: CENTER;
+                                </style>
+                            </TableColumn>
+                        </columns>
+                        <style>
+                            -fx-border-color: #e5e7eb;
+                            -fx-border-width: 1;
+                            -fx-border-radius: 10;
+                        </style>
+                    </TableView>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+
+</BorderPane>
